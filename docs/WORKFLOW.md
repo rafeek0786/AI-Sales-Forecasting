@@ -11,3 +11,9 @@
 9. Stop with Ctrl+C. No background service remains.
 
 Changing a forecast input invalidates the old session result. Reports stay disabled until a new successful computation.
+
+## Premium local terminal workflow
+
+Build the custom frontend during setup and run `python scripts/start.py`, then open loopback port 8602. Start with explicitly labelled synthetic records or import a private CSV. Choose a product, effective dates, declared currency units, gap policy and horizon before computing a forecast. Changing those choices invalidates the previous forecast rather than presenting a stale scope. Read recorded observations separately from forecast values and any supported statistical interval; inspect actual rolling/holdout model evidence before downloading exports. The retained Streamlit app remains available separately on port 8502.
+
+Uploaded data stays in RAM under API bounds, not in source control or a synchronized temporary upload directory. Restart clears this analysis. Export/download is explicit. Forecast recommendations are advisory and perform no business action. See API.md and VERIFICATION.md for the exact implemented contract and actual executed checks.
