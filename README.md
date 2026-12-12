@@ -18,6 +18,17 @@ A local financial analytics terminal with a custom **React/TypeScript interface,
 
 ![Actual premium financial terminal using explicitly synthetic records](docs/screenshots/premium-forecast-desktop.png)
 
+## Quick Start — Windows
+
+> **Machine-specific:** These commands use Mohammed Rafeek’s existing Windows project folder and private Python environment. Other users should follow the general installation instructions below.
+
+```powershell
+Set-Location -LiteralPath "$env:USERPROFILE\OneDrive\Desktop\projects\AI-Sales-Forecasting"
+& "$env:USERPROFILE\Documents\PortfolioRebuild-Private\envs\AI-Sales-Forecasting\Scripts\python.exe" scripts/start.py
+```
+
+Open **http://127.0.0.1:8602** in your browser. Stop the application with **Ctrl+C** in the same PowerShell terminal. Do not start a duplicate instance on the same port.
+
 ## An evidence-first financial workspace
 
 - Local CSV validation, revenue/product analysis and historical trends.
