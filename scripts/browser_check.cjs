@@ -13,7 +13,7 @@ const assert=require('node:assert/strict');const fs=require('node:fs/promises');
   await page.setViewportSize({width:1440,height:1600});await page.screenshot({path:path.join(shots,'forecast-desktop.png')});
   await page.getByRole('tab',{name:'Product performance',exact:true}).click();await page.getByText(/Highest recorded revenue contribution/).waitFor();
   await page.getByRole('tab',{name:'Reports & methods',exact:true}).click();
-  for(const [label,needle]of [['Download forecast CSV','forecast_revenue'],['Download evaluation JSON','selected_model'],['Download HTML report','Sales Intelligence']]){
+  for(const [label,needle]of [['Download forecast CSV','forecast_revenue'],['Download evaluation JSON','selected_model'],['Download HTML report','MarketMind AI – Small Business Sales Intelligence Platform']]){
    const pending=page.waitForEvent('download');await page.getByRole('button',{name:label,exact:true}).click();const dl=await pending;const response=await page.request.get(dl.url());assert(response.ok());assert((await response.text()).includes(needle));
   }
   await page.setViewportSize({width:390,height:844});await page.getByRole('tab',{name:'Sales overview',exact:true}).click();

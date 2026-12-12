@@ -11,8 +11,8 @@ def report(result,source,currency,gaps):
 def json_report(result,source,currency,gaps):return json.dumps(report(result,source,currency,gaps),indent=2).encode()
 def html_report(result,source,currency,gaps):
     data=report(result,source,currency,gaps)
-    body='<h1>Sales Intelligence · Forecast Report</h1><p>'+html.escape(source)+' · Revenue units: '+html.escape(currency)+'</p>'
+    body='<h1>MarketMind AI – Small Business Sales Intelligence Platform</h1><p>'+html.escape(source)+' · Revenue units: '+html.escape(currency)+'</p>'
     body+='<p>Selected: '+html.escape(result['selected_model'])+'; actual rolling/holdout evaluation. No guarantee of future sales.</p>'
     body+=pd.DataFrame(result['comparison']).to_html(index=False,escape=True)+result['forecast'].to_html(index=False,escape=True)
     body+='<pre>'+html.escape(json.dumps({k:v for k,v in data.items() if k!='forecast'},indent=2))+'</pre>'
-    return ('<!doctype html><meta charset="utf-8"><title>Sales Intelligence Report</title><style>body{font:16px system-ui;max-width:1050px;margin:40px auto;color:#192e4b}table{border-collapse:collapse;width:100%}td,th{padding:8px;border:1px solid #ccc}pre{white-space:pre-wrap}</style>'+body).encode()
+    return ('<!doctype html><meta charset="utf-8"><title>MarketMind AI – Small Business Sales Intelligence Platform</title><style>body{font:16px system-ui;max-width:1050px;margin:40px auto;color:#192e4b}table{border-collapse:collapse;width:100%}td,th{padding:8px;border:1px solid #ccc}pre{white-space:pre-wrap}</style>'+body).encode()

@@ -2136,7 +2136,11 @@ svg {
 }
 
 :root{color-scheme:dark}
-.brand{background:transparent;border:0;padding:0;text-align:left;color:#f1f5f9;font:inherit}
+.brand{background:transparent;border:0;padding:0;text-align:left;color:#f1f5f9;font:inherit;min-width:0;flex:1;max-width:760px}
+.brand-mark{flex-shrink:0}
+.brand-name{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+.masthead-meta{flex-shrink:0}
+@media (max-width:680px){.masthead{flex-wrap:wrap}.brand{flex-basis:100%;max-width:100%}.masthead-meta{width:100%;justify-content:flex-end}}
 .brand>span:last-child{display:block;font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.25}
 .brand-accent{margin-left:4px}.brand small{display:block;margin-top:4px;font-weight:500;line-height:1.5}
 .scope-label{display:flex;align-items:center;gap:10px;align-self:center}

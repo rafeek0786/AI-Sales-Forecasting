@@ -161,7 +161,7 @@ def test_real_forecast_exports_and_scope_invalidation(browser):
     csv=pd.read_csv(BytesIO(browser.get('/api/export/forecast.csv').content))
     assert csv.forecast_revenue.tolist()==pytest.approx([r['forecast_revenue'] for r in result['forecast']])
     assert csv.scope_product.unique().tolist()==['Coffee']
-    assert b'Sales Intelligence' in browser.get('/api/export/report.html').content
+    assert 'MarketMind AI – Small Business Sales Intelligence Platform' in browser.get('/api/export/report.html').text
     assert browser.get('/api/export/comparison.csv').status_code==200
     assert browser.post('/api/config',json={'horizon':8}).json()['forecast'] is None
     assert browser.get('/api/export/forecast.csv').status_code==409

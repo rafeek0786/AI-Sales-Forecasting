@@ -8,6 +8,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
  const state=()=>page.evaluate(async()=>await(await fetch('/api/state')).json());
  try{
   await page.goto('http://127.0.0.1:8602');
+  const brand='MarketMind AI – Small Business Sales Intelligence Platform';
+  assert.equal(await page.title(),brand);
+  const home=page.getByRole('button',{name:brand+' overview',exact:true});
+  assert.equal(await home.innerText(),brand);
+  for(const width of [1440,720,390,320]){
+   await page.setViewportSize({width,height:1000});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Brand must reflow at '+width+'px');
+   assert(await home.evaluate(el=>{const box=el.getBoundingClientRect();return el.scrollWidth<=el.clientWidth+1&&box.left>=0&&box.right<=innerWidth+1}),'Full brand must fit at '+width+'px');
+  }
+  await page.setViewportSize({width:1440,height:1000});
   await page.getByRole('button',{name:'Run forecast evaluation',exact:true}).waitFor();
   const initial=await state();assert.equal(initial.dataset.source,'synthetic_demo');assert.equal(initial.forecast,null);assert.equal(initial.summary.transactions,960);assert.equal(initial.summary.missing_days,0);
   assert((await page.locator('body').innerText()).toLowerCase().includes('synthetic'));

@@ -249,7 +249,7 @@ def create_app(*,max_sessions=4,ttl=1800,frontend_dir:Path|None=None):
         yield
         store.executor.shutdown(wait=True,cancel_futures=True)
         store.sessions.clear()
-    app=FastAPI(title='Sales Intelligence · Local API',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
+    app=FastAPI(title='MarketMind AI – Small Business Sales Intelligence Platform',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
     app.state.store=store
     app.add_middleware(LocalBoundary)
     @app.exception_handler(DataError)

@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/logo.svg" width="76" alt="Sales Intelligence original logo" /></p>
+<p align="center"><img src="docs/logo.svg" width="76" alt="MarketMind AI – Small Business Sales Intelligence Platform original logo" /></p>
 
-# Sales Intelligence
+# MarketMind AI – Small Business Sales Intelligence Platform
 
 **Know the history. Measure the outlook.**
 

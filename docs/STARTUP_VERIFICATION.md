@@ -1,6 +1,6 @@
 # Startup verification — 12 December 2026
 
-## AI-Sales-Forecasting
+## MarketMind AI – Small Business Sales Intelligence Platform
 
 The existing single `python scripts/start.py` command is preserved. The private-environment command in the README does not change. The launcher prints `Starting application...`, reserves an exclusive loopback listener, waits for its own server and a valid HTTP200 `/api/health` response with `status: ready`, then prints `Application running successfully: http://127.0.0.1:8602` and requests the Windows default external browser. Uvicorn remains in the main thread for native Ctrl+C handling. It does not launch a Node development server.
 

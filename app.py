@@ -7,7 +7,7 @@ from sales.data import demo,validate,read_csv,daily,safe_csv,DataError
 from sales.forecasting import forecast
 from sales.reporting import json_report,html_report
 
-st.set_page_config(page_title='Sales Intelligence',page_icon='↗',layout='wide')
+st.set_page_config(page_title='MarketMind AI – Small Business Sales Intelligence Platform',page_icon='↗',layout='wide')
 st.markdown('''<style>.stApp{background:#f4f6fb}header[data-testid="stHeader"]{background:transparent}
 [data-testid="stSidebar"]{background:#162d50}[data-testid="stSidebar"] *{color:#ecf2fc}
 [data-testid="stSidebar"] input,[data-testid="stSidebar"] button *,[data-testid="stSidebar"] button{color:#192e4b}
@@ -16,7 +16,7 @@ st.markdown('''<style>.stApp{background:#f4f6fb}header[data-testid="stHeader"]{b
 [data-testid="stCaptionContainer"]{color:#526782}[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *{color:#c8d9f0}
 </style>''',unsafe_allow_html=True)
 with st.sidebar:
-    st.title('↗ Sales Intelligence');st.caption('FORECAST · UNDERSTAND · PLAN');st.divider()
+    st.title('MarketMind AI – Small Business Sales Intelligence Platform');st.caption('FORECAST · UNDERSTAND · PLAN');st.divider()
     source=st.radio('Data source',['Synthetic demo','Private CSV upload'])
     upload=st.file_uploader('Sales dataset CSV',type=['csv']) if source=='Private CSV upload' else None
     currency=st.selectbox('Revenue units (no conversion)',['Demo units','INR','USD','EUR','Other units'])
@@ -115,4 +115,4 @@ with tabs[3]:
         st.download_button('Download evaluation JSON',json_report(result,provenance+' · Scope: '+product,currency,gaps),file_name='sales_evaluation.json',mime='application/json',on_click='ignore')
         st.download_button('Download HTML report',html_report(result,provenance+' · Scope: '+product,currency,gaps),file_name='sales_report.html',mime='text/html',on_click='ignore')
     else:st.info('Run a successful evaluation to enable forecast/report downloads.')
-st.divider();st.caption('SALES INTELLIGENCE · Rebuilt portfolio edition · Forecast with evidence, decide with care')
+st.divider();st.caption('MarketMind AI – Small Business Sales Intelligence Platform · Rebuilt portfolio edition · Forecast with evidence, decide with care')

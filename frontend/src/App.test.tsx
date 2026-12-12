@@ -79,6 +79,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe("Grounded sales workspace", () => {
+  it("shows the exact MarketMind brand in the header and browser title", async () => {
+    render(<App />);
+    const brand = "MarketMind AI – Small Business Sales Intelligence Platform";
+    const home = await screen.findByRole("button", { name: `${brand} overview` });
+    expect(home).toHaveTextContent(brand);
+    expect(document.title).toBe(brand);
+  });
   it("labels the dataset and never invents a forecast before evaluation", async () => {
     render(<App />);
     await screen.findByRole("heading", {

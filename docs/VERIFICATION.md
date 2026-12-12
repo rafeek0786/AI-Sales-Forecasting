@@ -1,3 +1,17 @@
+# MarketMind branding verification — 12 December 2026
+
+Display title: **MarketMind AI – Small Business Sales Intelligence Platform**.
+The original repository/folder/startup command, midnight-blue/amber design, data pipeline and forecasting models remain unchanged.
+
+- Backend: **70 passed**, one upstream deprecation warning, isolated fixtures.
+- Frontend: **9 passed**; TypeScript and production build passed.
+- Actual API/browser audit: passed. Exact header and browser title, complete title reflow at 1440/720/390/320px, genuine native chronological forecasting, three candidates, 30-day horizon and authenticated export bytes verified. Five actual screenshots refreshed. No fake forecast responses or model changes.
+- Application, browser tab, README, banner/logo, report headings and profile branding updated. Repository description is queued for the same title. Generic descriptions of sales forecasting remain where they describe functionality.
+
+Earlier release evidence follows.
+
+---
+
 # Premium financial terminal verification
 
 Executed on Windows, Python 3.11.9, Node 24.22.0, npm 11.19.1. Hosted CI targets Node 22 LTS. All datasets/fixtures in this audit were generated synthetic records; no private business data was used.

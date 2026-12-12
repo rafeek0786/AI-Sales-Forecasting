@@ -30,6 +30,8 @@ import { importFile, post, request } from "./api";
 import type { Scope, State, TransactionPage } from "./types";
 import { Bars, PeriodChart, RevenueChart } from "./charts";
 import { dateLabel, formatNumber, observedGrowth } from "./format";
+const BRAND_NAME = "MarketMind AI – Small Business Sales Intelligence Platform";
+
 type View = "overview" | "forecast" | "products" | "evidence" | "reports";
 const navigation: { id: View; name: string; icon: typeof Activity }[] = [
   { id: "overview", name: "Revenue overview", icon: Activity },
@@ -143,6 +145,9 @@ function Modal({
   );
 }
 export default function App() {
+  useEffect(() => {
+    document.title = BRAND_NAME;
+  }, []);
   const [state, setState] = useState<State | null>(null),
     [draft, setDraft] = useState<Scope | null>(null),
     [view, setView] = useState<View>("overview"),
@@ -454,7 +459,7 @@ export default function App() {
         <button
           className="brand"
           onClick={() => navigate("overview")}
-          aria-label="Sales Intelligence overview"
+          aria-label={`${BRAND_NAME} overview`}
         >
           <span className="brand-mark">
             <img
@@ -465,10 +470,7 @@ export default function App() {
               aria-hidden="true"
             />
           </span>
-          <span>
-            SALES<span className="brand-accent">INTELLIGENCE</span>
-            <small>THE FORECAST TERMINAL</small>
-          </span>
+          <span className="brand-name">{BRAND_NAME}</span>
         </button>
         <div className="masthead-meta">
           <span className="local-badge">
@@ -1728,7 +1730,7 @@ export default function App() {
                 <ShieldCheck size={14} />
                 LOCAL EVIDENCE · NO AUTOMATIC BUSINESS ACTIONS
               </span>
-              <span>SALES INTELLIGENCE / REBUILT PORTFOLIO EDITION</span>
+              <span>MarketMind AI – Small Business Sales Intelligence Platform / REBUILT PORTFOLIO EDITION</span>
             </footer>
           </>
         )}
